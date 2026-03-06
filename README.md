@@ -1,4 +1,4 @@
-# Hospital Management System - Sprint 1
+# Hospital Management System - Sprint 2
 
 **Current Sprint:** Registration, Login & Calendar View
 
