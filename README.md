@@ -1,6 +1,20 @@
-# Hospital Management System - Sprint 2
+# Hospital Management System 
 
-**Current Sprint:** Registration, Login & Calendar View
+# Sprint 1 - Authentication & Foundation 
+
+Sprint 1 focused on laying the foundation of the system by building 
+the core authentication process. The team developed a patient 
+registration page with form validation, a secure login page with 
+session management, and a doctor listing page populated with mock data. 
+A basic navigation structure was set up to connect all pages together. 
+The GitHub repository was also initialised during this sprint alongside 
+a linked SQLite database containing patient and doctor information. 
+Scrum roles were assigned with Hafzat as Scrum Master, Jade as Product 
+Owner, and Issa and Joshua as the Development Team. Daily stand-ups 
+were held to track progress and identify any blockers, with 
+communication maintained through WhatsApp and GitHub collaboration.
+
+# Sprint 2 - Registration, Login & Calendar View
 
 ## Setup
 
