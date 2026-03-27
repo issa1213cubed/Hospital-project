@@ -13,7 +13,6 @@
 ## Diagrams
 ![Entity Relationship Diagram](Entity%20Relationship%20Diagram%20(ERD).png) 
 ![Patient Side User Journey](Patient%20side%20user%20journey.png)
-![The Doctor's User Journey](The%20Doctor's%20User%20Journey.png)
 
 ## Burndown Charts
 ![Sprint 1 Burndown](Sprint%201%20burndown%20chart.png)
