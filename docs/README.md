@@ -90,3 +90,50 @@ the medical records portal with role-based access control, final UI
 polish across all pages, and end-to-end system testing. The smooth and 
 consistent burndown reflects the team's improved workflow, with all 
 tasks completed two days ahead of the 30th March submission deadline.
+
+## Persona Profiles
+![Persona Profiles](persona-profiles.png)
+
+## User Story Mapping
+![User Story Mapping](User%20story%20mapping%20diagram.png)
+
+## Product Specification
+
+| Sector | Detail |
+|---|---|
+| Product Name | Self Service Patient-Centric Hospital System |
+| Problem to Solve | Seamless access to medical records and treatments |
+| Target Users | Universal, from age 13 onwards |
+| Product Goal | Allow UX to be more concise and clearer for patients to navigate |
+| Scope | Dynamic booking reminders for appointments |
+| Out of Scope | Weak authentication with patient medical records |
+| Key Features | View calendar, book appointments, view patient portals |
+| Tech Stack | Backend: Flask (Python), Frontend: HTML/CSS/JavaScript, Database: SQLite, Version Control: Git/GitHub |
+| Success Metric | User testing after every sprint and maintenance checks |
+| Constraints | Built in 8 weeks with 2 developers |
+
+## Risk Registers
+
+### Sprint 1 Risk Register
+
+| ID | Risk | Likelihood | Consequence | Owner | Contingent Action |
+|---|---|---|---|---|---|
+| 1 | Vulnerability in security on the website | Low | Very High | Development Team | Review and evaluate with a secured backup |
+| 2 | Layout of creation was misconstrued | Low | High | Development Team | Review requirements with stakeholder |
+
+### Sprint 2 Risk Register
+
+| ID | Risk | Likelihood | Consequence | Owner | Contingent Action |
+|---|---|---|---|---|---|
+| 1 | Double booking if synchronisation is not updated quickly | Low | Very High | Development Team | Update time release for more accurate synchronisation |
+| 2 | Unsecured session management leading to data breach | Low | Very High | Development Team | Use regenerative session IDs |
+
+### Sprint 3 Risk Register
+
+| ID | Risk | Likelihood | Consequence | Owner | Contingent Action |
+|---|---|---|---|---|---|
+| 1 | Patient medical records expose incorrect data | Low | Very High | Development Team | RBAC implemented on API level |
+| 2 | Incomplete test coverage at submission | Medium | High | Whole Team | Formal test plan covering 90%+ of user flows |
+| 3 | UI inconsistency across browsers | Medium | Medium | Development Team | Manual cross-browser testing before submission |
+| 4 | GitHub repository not accessible to markers | Low | High | Scrum Master | Verify repository is public before submission |
+| 5 | Missing documentation sections at deadline | Low | High | Product Owner | Complete all placeholders before 30th March |
