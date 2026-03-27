@@ -35,7 +35,14 @@ For the Doctor Side, Information needed to be readily available and easily acces
 
 ## Diagrams
 ![Entity Relationship Diagram](Entity%20Relationship%20Diagram%20(ERD).png) 
+![UML Use Case Diagram](UML%20Use%20Case%20Diagram%20.png)
+### User Journeys
+Here is where I will show the user journeys for the intended users. As we can tell from both the product specifications and user stories, the hospital booking service will require two separate user journeys. One for the patients who intend to use the booking service to select and book available doctors for appointments. And doctors who will need to be able showcase their availability and view the medical records of the patients that have booked them. To visualise the user journey, I used flowcharts.
+
 ![Patient Side User Journey](Patient%20side%20user%20journey.png)
+
+Here is a user journey for the doctors:
+
 
 ## Burndown Charts
 ![Sprint 1 Burndown](Sprint%201%20burndown%20chart.png)
