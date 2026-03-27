@@ -48,6 +48,19 @@ Hospital-project/
 
 SQLite database at `data_store/hospital.db` with `users` table only.
 
+The database was built using Python's sqlite3 library, which allows the 
+script to access database functions throughout the program. A global 
+DATABASE variable is used so the database can be called from any part 
+of the system, ensuring patient and doctor data can be retrieved, 
+written and deleted at any time. Sample users are loaded into the 
+database on initialisation using parameterised SQL to prevent SQL 
+injection attacks, with duplicate entries handled gracefully using 
+exception handling to avoid crashes. The appointments table stores all 
+booking data, allowing appointments to be created, viewed, rescheduled 
+and deleted as required. The database is only initialised when directly 
+called within the script, preventing unnecessary execution and 
+improving overall system performance.
+
 ## What's Next?
 
 Future sprints will add:
