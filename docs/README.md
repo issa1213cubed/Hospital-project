@@ -1,6 +1,18 @@
 # Supporting Documentation
 
 ## Wireframes
+Wireframes design discussion: 
+Before we created our low-fidelity wireframes we researched existing patient portals such as the NHS App and some private healthcare booking systems. We had to draw inspiration from clean layouts, prominent call-to-action buttons and a straightforward easy to follow navigations. All of which are essential for our users for example the user persona Skyla (busy professional and Peter (retired, less tech-savvy).
+Our wireframes focus on the core user journeys identified in our user stories:
+- Home page: Provides quick links to login, register and view doctors
+- Registration/Login: simple forms with clear labels and error prevention hints
+- Doctor listing: display doctors with specialties and availability status; users can click to book
+- Appointment booking: a step-by-step form that shows availability and confirms booking
+- Patient dashboard: after login, patients can see their upcoming appointments and a link to medical records
+
+Navigation needs to be consistent across a side bar ensuring users never feel lost. We also paid attention to accessibility by using large and legible fonts and high contrast colour schemes. 
+
+
 ### Doctor Homepage
 ![Doctor Homepage](Doctor%20Homepage.png)
 ### Doctor Login
