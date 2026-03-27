@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Medical Records - Hospital System{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 30px;">My Medical Records</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="medical-records">
+    {% if records %}
+        {% for record in records %}
+        <div class="record-card">
+            <div class="record-header">
+                <h3>{{ record.date }} - {{ record.doctor }}</h3>
+            </div>
+            <div class="record-content">
+                <div class="record-section">
+                    <h4>Diagnosis</h4>
+                    <p>{{ record.diagnosis }}</p>
+                </div>
+                <div class="record-section">
+                    <h4>Treatment</h4>
+                    <p>{{ record.treatment }}</p>
+                </div>
+                <div class="record-section">
+                    <h4>Doctor's Notes</h4>
+                    <p>{{ record.notes }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-records">
+            <p>No medical records found.</p>
+            <p>This feature is under development for Sprint 3.</p>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+.medical-records {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.record-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.record-header h3 {
+    color: #007bff;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.record-section {
+    margin-bottom: 15px;
+}
+
+.record-section h4 {
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.record-section p {
+    color: #666;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.no-records {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.no-records p {
+    color: #666;
+    font-size: 16px;
+    margin: 10px 0;
+}
+</style>
+{% endblock %}

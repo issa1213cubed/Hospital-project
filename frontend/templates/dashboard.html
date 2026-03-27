@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Hospital System{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-left">
+        <div class="card">
+            <h3>Upcoming Appointments</h3>
+            {% if upcoming_appointments %}
+                <div class="appointments-list">
+                    {% for appt in upcoming_appointments %}
+                        <div class="appointment-card">
+                            <div class="appointment-info">
+                                <h4>{{ appt.doctor }}</h4>
+                                <p>{{ appt.date }} at {{ appt.time }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No upcoming appointments.</p>
+            {% endif %}
+            <a href="{{ url_for('book') }}" class="btn">Book an Appointment</a>
+        </div>
+    </div>
+    <div class="dashboard-right">
+        <div class="card">
+            <h3>Calendar</h3>
+            <div class="calendar-widget">
+                <div id="calendar"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='scripts/calendar.js') }}"></script>
+{% endblock %}
+

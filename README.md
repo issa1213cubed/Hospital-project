@@ -1,58 +1,67 @@
-# Hospital Management System - Sprint 2
+# Patient-Centric Hospital Management System
 
-**Current Sprint:** Registration, Login & Calendar View
-
-## Setup
-
-```powershell
-# Create virtual environment
-python -m venv venv
-
-# Activate it
-venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the app
-python app.py
-```
-
-Visit: `http://127.0.0.1:5000`
-
-## Features
-
-- ✅ User Registration
-- ✅ User Login  
-- ✅ Calendar View (protected)
-- ✅ Logout
+A Flask-based hospital management system with patient registration, login, doctor browsing, appointment booking, appointment management, and a medical-records portal.
 
 ## Project Structure
 
-```
+```text
 Hospital-project/
-├── app.py                    # Flask application
-├── requirements.txt          # Dependencies
-├── page_templates/           # HTML templates
-│   ├── base.html
-│   ├── index.html
-│   ├── register.html
-│   ├── login.html
-│   └── calendar.html
-└── site_assets/
-    ├── styles/style.css
-    └── scripts/calendar.js
+|-- app.py                  # Root entrypoint
+|-- backend/                # Flask application code
+|-- frontend/               # Templates and static assets
+|-- data_store/             # SQLite database files
+|-- tests/                  # Pytest suite
+|-- docs/                   # Project documentation
+`-- requirements.txt        # Python dependencies
 ```
 
-## Database
+## Local Setup
 
-SQLite database at `data_store/hospital.db` with `users` table only.
+1. Create a virtual environment.
+2. Install dependencies:
 
-## What's Next?
+```bash
+pip install -r requirements.txt
+```
 
-Future sprints will add:
-- Patient management
-- Appointment scheduling
-- Doctor profiles
-- Dashboard
+3. Run the app from the repository root:
 
+```bash
+python app.py
+```
+
+4. Open [http://localhost:5000](http://localhost:5000).
+
+## Alternative Commands
+
+Run the backend module directly:
+
+```bash
+python backend/app.py
+```
+
+Seed sample data:
+
+```bash
+python backend/seed_db.py
+```
+
+Run tests:
+
+```bash
+pytest tests
+```
+
+## Features
+
+- User registration and login
+- Doctor directory
+- Multi-step appointment booking
+- Appointment cancellation
+- Medical records page
+- Responsive HTML/CSS frontend
+
+## Notes
+
+- The app creates its SQLite database inside [data_store](C:/Users/kamar/Hospital-project/data_store).
+- The main supported runtime entrypoint is [app.py](C:/Users/kamar/Hospital-project/app.py).

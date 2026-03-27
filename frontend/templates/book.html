@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+<div class="booking-steps">
+    <div class="step active" id="step1">
+        <div class="step-circle">1</div>
+        <span>Select Doctor</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" id="step2">
+        <div class="step-circle">2</div>
+        <span>Choose Date</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" id="step3">
+        <div class="step-circle">3</div>
+        <span>Select Time</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" id="step4">
+        <div class="step-circle">4</div>
+        <span>Confirm</span>
+    </div>
+</div>
+
+<div class="booking-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div id="doctor-selection" class="step-content">
+        <h2>Select a Doctor</h2>
+        <div class="doctor-grid">
+            {% for doctor in doctors %}
+                <div class="doctor-option" data-doctor-id="{{ doctor.id }}">
+                    <h4>{{ doctor.name }}</h4>
+                </div>
+            {% endfor %}
+        </div>
+        <button class="btn" id="next-to-date">Next</button>
+    </div>
+
+    <div id="date-selection" class="step-content" style="display: none;">
+        <h2>Choose a Date</h2>
+        <input type="date" id="appointment-date" min="{{ today }}">
+        <br><br>
+        <button class="btn" id="back-to-doctor">Back</button>
+        <button class="btn" id="next-to-time">Next</button>
+    </div>
+
+    <div id="time-selection" class="step-content" style="display: none;">
+        <h2>Select a Time</h2>
+        <div id="time-slots" class="time-slots">
+            <!-- Time slots will be populated by JS -->
+        </div>
+        <button class="btn" id="back-to-date">Back</button>
+        <button class="btn" id="next-to-confirm">Next</button>
+    </div>
+
+    <div id="confirmation" class="step-content" style="display: none;">
+        <h2>Confirm Appointment</h2>
+        <p id="confirmation-details"></p>
+        <form method="post">
+            <input type="hidden" name="step" value="confirm">
+            <input type="hidden" name="doctor_id" id="confirm-doctor-id">
+            <input type="hidden" name="date" id="confirm-date">
+            <input type="hidden" name="time" id="confirm-time">
+            <button class="btn" id="back-to-time">Back</button>
+            <button type="submit" class="btn">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+
+<script>
+let selectedDoctor = null;
+let selectedDate = null;
+let selectedTime = null;
+const today = new Date().toISOString().split('T')[0];
+
+document.getElementById('appointment-date').min = today;
+
+document.querySelectorAll('.doctor-option').forEach(option => {
+    option.addEventListener('click', function() {
+        document.querySelectorAll('.doctor-option').forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedDoctor = this.dataset.doctorId;
+    });
+});
+
+document.getElementById('next-to-date').addEventListener('click', function() {
+    if (!selectedDoctor) {
+        alert('Please select a doctor.');
+        return;
+    }
+    document.getElementById('step1').classList.remove('active');
+    document.getElementById('step2').classList.add('active');
+    document.getElementById('doctor-selection').style.display = 'none';
+    document.getElementById('date-selection').style.display = 'block';
+});
+
+document.getElementById('back-to-doctor').addEventListener('click', function() {
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step1').classList.add('active');
+    document.getElementById('date-selection').style.display = 'none';
+    document.getElementById('doctor-selection').style.display = 'block';
+});
+
+document.getElementById('appointment-date').addEventListener('change', function() {
+    selectedDate = this.value;
+});
+
+document.getElementById('next-to-time').addEventListener('click', function() {
+    if (!selectedDate) {
+        alert('Please select a date.');
+        return;
+    }
+    fetch(`/api/available_slots?doctor_id=${selectedDoctor}&date=${selectedDate}`)
+        .then(response => response.json())
+        .then(slots => {
+            const timeSlotsDiv = document.getElementById('time-slots');
+            timeSlotsDiv.innerHTML = '';
+            slots.forEach(slot => {
+                const slotDiv = document.createElement('div');
+                slotDiv.className = 'time-slot';
+                slotDiv.textContent = slot;
+                slotDiv.addEventListener('click', function() {
+                    document.querySelectorAll('.time-slot').forEach(ts => ts.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedTime = slot;
+                });
+                timeSlotsDiv.appendChild(slotDiv);
+            });
+        });
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step3').classList.add('active');
+    document.getElementById('date-selection').style.display = 'none';
+    document.getElementById('time-selection').style.display = 'block';
+});
+
+document.getElementById('back-to-date').addEventListener('click', function() {
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('step2').classList.add('active');
+    document.getElementById('time-selection').style.display = 'none';
+    document.getElementById('date-selection').style.display = 'block';
+});
+
+document.getElementById('next-to-confirm').addEventListener('click', function() {
+    if (!selectedTime) {
+        alert('Please select a time.');
+        return;
+    }
+    const doctorName = document.querySelector('.doctor-option.selected h4').textContent;
+    document.getElementById('confirmation-details').textContent = `Doctor: ${doctorName}, Date: ${selectedDate}, Time: ${selectedTime}`;
+    document.getElementById('confirm-doctor-id').value = selectedDoctor;
+    document.getElementById('confirm-date').value = selectedDate;
+    document.getElementById('confirm-time').value = selectedTime;
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('step4').classList.add('active');
+    document.getElementById('time-selection').style.display = 'none';
+    document.getElementById('confirmation').style.display = 'block';
+});
+
+document.getElementById('back-to-time').addEventListener('click', function() {
+    document.getElementById('step4').classList.remove('active');
+    document.getElementById('step3').classList.add('active');
+    document.getElementById('confirmation').style.display = 'none';
+    document.getElementById('time-selection').style.display = 'block';
+});
+</script>
+{% endblock %}

@@ -45,6 +45,7 @@ data_store/
 | `/login` | GET, POST | Login |
 | `/calendar` | GET | Calendar (protected) |
 | `/logout` | GET | Logout |
+| (any other) | – | 404 with custom page depending on path |
 
 ## Database
 
@@ -76,6 +77,8 @@ Single `users` table:
 ### Add Route
 1. Edit `app.py`
 2. Add `@app.route('/path')` function
+
+> Tip: use `@app.errorhandler` to catch 404/500 and render the custom templates in `page_templates/404.html` and `500.html`.
 3. Create template in `page_templates/yourpage.html`
 
 ## Next Sprint

@@ -1,22 +1,24 @@
-"""
-Configuration file for Flask application
-"""
+"""Configuration file for the Flask application."""
 
 import os
 from datetime import timedelta
 
-basedir = os.path.abspath(os.path.dirname(__file__))
+backend_dir = os.path.abspath(os.path.dirname(__file__))
+project_root = os.path.abspath(os.path.join(backend_dir, ".."))
+data_dir = os.path.join(project_root, "data_store")
 
 class Config:
     """Base configuration"""
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key-change-in-production'
-    DATABASE = os.path.join(basedir, 'data_store', 'hospital.db')
+    DATABASE = os.path.join(data_dir, 'hospital.db')
     
     # Session configuration
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
     SESSION_COOKIE_SECURE = False  # Set to True in production with HTTPS
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
+    
+    # Email configuration removed; system no longer sends emails
     
     # Debug settings
     DEBUG = False

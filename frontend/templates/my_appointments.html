@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 30px;">My Appointments</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="appointments-list">
+    {% for appt in appointments %}
+        <div class="appointment-card">
+            <div class="appointment-info">
+                <h4>{{ appt[4] }}</h4>
+                <p>{{ appt[1] }} at {{ appt[2] }} - {{ appt[3] }}</p>
+            </div>
+            {% if appt[3] == 'scheduled' %}
+            <form method="post" style="margin: 0;">
+                <input type="hidden" name="appointment_id" value="{{ appt[0] }}">
+                <button type="submit" class="btn">Cancel</button>
+            </form>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

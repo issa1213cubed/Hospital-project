@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Doctors - Hospital System{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 30px;">Our Doctors</h1>
+
+<div class="doctors-list">
+    {% for doctor in doctors %}
+        <div class="doctor-card">
+            <div class="doctor-avatar">{{ doctor.name[0] }}</div>
+            <div class="doctor-info">
+                <h4>{{ doctor.name }}</h4>
+                <p>{{ doctor.specialty }} - {{ doctor.experience }}</p>
+            </div>
+            <a href="{{ url_for('book') }}?doctor={{ doctor.id }}" class="btn">Book Now</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

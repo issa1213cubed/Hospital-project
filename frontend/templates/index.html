@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Hospital System{% endblock %}
+
+{% block content %}
+<div class="form-card card">
+    <h2>Hospital Management System</h2>
+    <p>Welcome to our patient-centric hospital system.</p>
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="{{ url_for('register') }}" class="btn btn-full">Register</a>
+        <div class="link-right">
+            <a href="{{ url_for('login') }}">Login here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,380 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 200px;
+    height: 100vh;
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 20px 0;
+    border-right: 1px solid #ccc;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+    color: #333;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-nav a {
+    color: #333;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.sidebar-nav a:hover, .sidebar-nav a.active {
+    background-color: #e0e0e0;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 200px;
+    padding: 20px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Forms */
+.form-card {
+    max-width: 400px;
+    margin: 50px auto;
+}
+
+.form-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-field {
+    margin-bottom: 15px;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Password validation styles */
+.input-field input.match {
+    border-color: #28a745;
+    background-color: #f8fff9;
+}
+
+.input-field input.mismatch {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+.password-feedback {
+    font-size: 12px;
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+.password-feedback.match {
+    color: #28a745;
+}
+
+.password-feedback.mismatch {
+    color: #dc3545;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.link-right {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.link-right a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.link-right a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard */
+.dashboard {
+    display: flex;
+    gap: 20px;
+}
+
+.dashboard-left, .dashboard-right {
+    flex: 1;
+}
+
+/* Doctors */
+.doctors-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.doctor-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 15px;
+}
+
+.doctor-avatar {
+    width: 60px;
+    height: 60px;
+    background-color: #ccc;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #333;
+}
+
+.doctor-info {
+    flex: 1;
+}
+
+.doctor-info h4 {
+    margin-bottom: 5px;
+}
+
+.doctor-info p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+/* Booking */
+.booking-steps {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    margin: 0 10px;
+}
+
+.step-circle {
+    width: 25px;
+    height: 25px;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.step.active .step-circle {
+    background-color: #007bff;
+    color: white;
+}
+
+.step-line {
+    width: 40px;
+    height: 1px;
+    background-color: #ccc;
+}
+
+.step.active + .step .step-line {
+    background-color: #007bff;
+}
+
+.booking-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.doctor-option {
+    padding: 15px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.doctor-option:hover, .doctor-option.selected {
+    border-color: #007bff;
+}
+
+.calendar-widget {
+    max-width: 300px;
+    margin: 20px auto;
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 5px;
+    margin: 20px 0;
+}
+
+.time-slot {
+    padding: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+    cursor: pointer;
+}
+
+.time-slot:hover, .time-slot.selected {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Appointments */
+.appointments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.appointment-card {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.appointment-info h4 {
+    margin-bottom: 5px;
+}
+
+.appointment-info p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Alerts */
+.alert {
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid;
+    text-align: center;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-color: #bee5eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+    
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .dashboard {
+        flex-direction: column;
+    }
+    
+    .doctor-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .doctor-avatar {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Hospital System{% endblock %}
+
+{% block content %}
+<div class="form-card card">
+    <h2>Registration</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+    
+    <form method="POST">
+        <div class="input-field">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required autofocus>
+        </div>
+        <div class="input-field">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div class="input-field">
+            <label for="retype_password">Retype Password:</label>
+            <input type="password" id="retype_password" name="retype_password" required>
+            <div id="password-match" class="password-feedback"></div>
+        </div>
+        <button type="submit" class="btn btn-full">Register</button>
+        <div class="link-right">
+            <a href="{{ url_for('login') }}">Login here</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordInput = document.getElementById('password');
+    const retypeInput = document.getElementById('retype_password');
+    const feedbackDiv = document.getElementById('password-match');
+    const form = document.querySelector('form');
+
+    function checkPasswords() {
+        const password = passwordInput.value;
+        const retype = retypeInput.value;
+
+        if (retype === '') {
+            feedbackDiv.textContent = '';
+            feedbackDiv.className = 'password-feedback';
+            return;
+        }
+
+        if (password === retype) {
+            feedbackDiv.textContent = '✓ Passwords match';
+            feedbackDiv.className = 'password-feedback match';
+            retypeInput.classList.remove('mismatch');
+            retypeInput.classList.add('match');
+        } else {
+            feedbackDiv.textContent = '✗ Passwords do not match';
+            feedbackDiv.className = 'password-feedback mismatch';
+            retypeInput.classList.remove('match');
+            retypeInput.classList.add('mismatch');
+        }
+    }
+
+    // Check passwords on input
+    retypeInput.addEventListener('input', checkPasswords);
+    passwordInput.addEventListener('input', checkPasswords);
+
+    // Form submission validation
+    form.addEventListener('submit', function(e) {
+        const password = passwordInput.value;
+        const retype = retypeInput.value;
+
+        if (password !== retype) {
+            e.preventDefault();
+            alert('Passwords do not match. Please correct this before submitting.');
+            retypeInput.focus();
+        }
+    });
+});
+</script>
+{% endblock %}
